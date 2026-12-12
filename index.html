@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>1xEV &amp; Arb Checker</title>
-  <meta name="description" content="Long-term +EV Calculator, Arbitrage Split, and CLV Tracker for 1xBet (PHP)." />
+  <title>1xEV Pro — +EV, Props &amp; Live Board</title>
+  <meta name="description" content="All-in-one +EV Scanner, Player Prop Hit-Rate Studio, Multi-Sport EV Calculator, Arb Split & CLV Tracker." />
   <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="1xEV" />
+  <meta name="apple-mobile-web-app-title" content="1xEV Pro" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
@@ -33,6 +33,8 @@
       --red-border: rgba(239, 68, 68, 0.45);
       --blue: #38bdf8;
       --blue-bg: rgba(56, 189, 248, 0.14);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.14);
       --radius: 14px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -59,22 +61,18 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(11, 17, 32, 0.92);
+      background: rgba(11, 17, 32, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: calc(10px + var(--safe-top)) 16px 10px;
+      padding: calc(10px + var(--safe-top)) 14px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 9px; }
 
     .brand-badge {
       width: 34px;
@@ -90,58 +88,46 @@
       box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
     }
 
-    .brand-title {
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: -0.2px;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .brand-title { font-weight: 800; font-size: 15.5px; letter-spacing: -0.2px; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
 
     .bankroll-pill {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 6px 11px;
       font-size: 12px;
       font-weight: 700;
       color: var(--green);
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .bankroll-pill span.lbl {
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .bankroll-pill span.lbl { color: var(--muted); font-weight: 500; }
 
-    /* Main Container */
     main {
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto;
-      padding: 14px 14px calc(90px + var(--safe-bottom));
+      padding: 12px 13px calc(92px + var(--safe-bottom));
     }
 
     .view { display: none; }
-    .view.active { display: block; animation: fadeIn 0.16s ease; }
+    .view.active { display: block; animation: fadeIn 0.15s ease; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(3px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cards & Layout */
+    /* Cards & Pills */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 13px;
+      margin-bottom: 11px;
     }
 
     .card-head {
@@ -149,15 +135,46 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .card-title {
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--muted);
+    }
+
+    /* Horizontal Sport Scroller */
+    .sport-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .sport-strip::-webkit-scrollbar { display: none; }
+
+    .sport-chip {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.14s;
+    }
+
+    .sport-chip.active {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
     }
 
     /* Segmented Controls */
@@ -174,12 +191,12 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 9px;
       border-radius: 7px;
       cursor: pointer;
-      transition: 0.15s;
+      transition: 0.14s;
     }
 
     .seg button.active {
@@ -189,45 +206,39 @@
     }
 
     /* Form Controls */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
-    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
     .field label {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
     }
 
-    input[type="number"], input[type="text"], select {
+    input[type="number"], input[type="text"], select, textarea {
       width: 100%;
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 16px;
+      padding: 10px 11px;
+      font-size: 15px;
       font-weight: 600;
       outline: none;
-      transition: border-color 0.15s;
+      font-family: inherit;
     }
 
-    input:focus, select:focus {
-      border-color: var(--blue);
-    }
+    input:focus, select:focus, textarea:focus { border-color: var(--blue); }
 
     input.highlight-input {
-      border-color: rgba(16, 185, 129, 0.5);
-      background: rgba(16, 185, 129, 0.05);
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.06);
     }
 
-    .pick-side-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 10px;
-    }
+    .pick-side-row { display: flex; gap: 6px; margin-top: 9px; }
 
     .pick-side-btn {
       flex: 1;
@@ -239,7 +250,6 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.15s;
     }
 
     .pick-side-btn.active {
@@ -251,170 +261,179 @@
     /* Verdict Banner */
     .verdict {
       border-radius: 12px;
-      padding: 14px;
+      padding: 13px;
       border: 1px solid var(--border);
       background: var(--bg-elev);
-      margin-bottom: 12px;
-      transition: 0.18s;
+      margin-bottom: 11px;
     }
 
     .verdict.good { background: var(--green-bg); border-color: var(--green-border); }
     .verdict.warn { background: var(--amber-bg); border-color: var(--amber-border); }
     .verdict.bad  { background: var(--red-bg);   border-color: var(--red-border); }
 
-    .verdict-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .verdict-badge {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
+    .verdict-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .verdict-badge { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; }
     .verdict.good .verdict-badge { color: var(--green); }
     .verdict.warn .verdict-badge { color: var(--amber); }
     .verdict.bad  .verdict-badge { color: var(--red); }
 
-    .verdict-ev {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.6px;
-    }
-
+    .verdict-ev { font-size: 24px; font-weight: 800; letter-spacing: -0.6px; }
     .verdict.good .verdict-ev { color: var(--green); }
     .verdict.warn .verdict-ev { color: var(--amber); }
     .verdict.bad  .verdict-ev { color: var(--red); }
 
-    .verdict-sub {
-      font-size: 12.5px;
-      color: var(--text);
-      opacity: 0.9;
-      margin-top: 4px;
-    }
+    .verdict-sub { font-size: 12.5px; color: var(--text); opacity: 0.92; margin-top: 4px; }
 
     /* Metrics Grid */
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 11px; }
 
     .metric-box {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 10px 12px;
+      padding: 9px 11px;
     }
 
-    .metric-lbl {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-
-    .metric-val {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .metric-hint {
-      font-size: 11px;
-      color: var(--dim);
-      margin-top: 1px;
-    }
+    .metric-lbl { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+    .metric-val { font-size: 16.5px; font-weight: 800; color: var(--text); }
+    .metric-hint { font-size: 11px; color: var(--dim); margin-top: 1px; }
 
     /* Buttons */
     .btn {
       border: none;
       border-radius: 11px;
-      padding: 12px 14px;
-      font-size: 14px;
+      padding: 11px 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: transform 0.08s, opacity 0.15s;
+      gap: 7px;
     }
-
     .btn:active { transform: scale(0.98); }
 
-    .btn-primary {
-      background: var(--green);
-      color: #022c22;
-      width: 100%;
-    }
+    .btn-primary { background: var(--green); color: #022c22; width: 100%; }
+    .btn-blue { background: var(--blue); color: #082f49; }
+    .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-row { display: flex; gap: 7px; flex-wrap: wrap; }
 
-    .btn-secondary {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-danger {
-      background: var(--red-bg);
-      color: var(--red);
-      border: 1px solid var(--red-border);
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Arb Rows */
-    .arb-row {
+    /* Live Board Match Cards */
+    .match-card {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+    }
+
+    .match-card.ev-hit {
+      border-color: var(--green-border);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.09), rgba(11, 17, 32, 0.95));
+    }
+
+    .match-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .match-teams { font-weight: 700; font-size: 14px; }
+    .match-time { font-size: 11.5px; color: var(--muted); }
+
+    .odds-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .odds-pill-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 12px;
+    }
+
+    /* Player Prop Bar Chart */
+    .prop-chart-wrap {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin: 10px 0;
+    }
+
+    .line-stepper {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
     }
 
+    .step-btn {
+      width: 38px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .context-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .ctx-chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ctx-chip.active {
+      background: var(--purple-bg);
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    /* Arb & Tracker Rows */
+    .arb-row, .bet-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+    }
+
+    .arb-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .arb-book { font-weight: 700; font-size: 14px; }
     .arb-detail { font-size: 12px; color: var(--muted); }
     .arb-stake { text-align: right; }
     .arb-amount { font-size: 18px; font-weight: 800; color: var(--blue); }
     .arb-profit { font-size: 12px; font-weight: 700; }
 
-    /* Bet Log Cards */
-    .bet-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .bet-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .bet-name { font-weight: 700; font-size: 14.5px; }
+    .bet-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
+    .bet-name { font-weight: 700; font-size: 14px; }
     .bet-meta { font-size: 11.5px; color: var(--muted); }
 
     .tag {
@@ -426,7 +445,6 @@
       background: var(--card-2);
       color: var(--muted);
     }
-
     .tag.win  { background: var(--green-bg); color: var(--green); }
     .tag.loss { background: var(--red-bg); color: var(--red); }
     .tag.push { background: var(--amber-bg); color: var(--amber); }
@@ -437,32 +455,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 9px;
+      padding-top: 9px;
       border-top: 1px solid var(--border);
       flex-wrap: wrap;
     }
 
-    .clv-input-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .clv-input-wrap { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+    .clv-input-wrap input { width: 76px; padding: 5px 8px; font-size: 13px; border-radius: 7px; }
 
-    .clv-input-wrap input {
-      width: 78px;
-      padding: 5px 8px;
-      font-size: 13px;
-      border-radius: 7px;
-    }
-
-    .status-btns {
-      display: flex;
-      gap: 4px;
-    }
-
+    .status-btns { display: flex; gap: 4px; }
     .status-btn {
       border: 1px solid var(--border);
       background: var(--card);
@@ -473,76 +475,48 @@
       border-radius: 7px;
       cursor: pointer;
     }
-
     .status-btn.active-W { background: var(--green); color: #022c22; border-color: var(--green); }
     .status-btn.active-L { background: var(--red); color: #fff; border-color: var(--red); }
     .status-btn.active-P { background: var(--amber); color: #1c1917; border-color: var(--amber); }
 
-    /* Chart */
     .chart-box {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
-
-    .chart-box svg { width: 100%; height: 110px; display: block; }
-
-    /* Quick Links */
-    .quick-links {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .qlink {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-decoration: none;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 11px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .qlink span.arrow { color: var(--muted); font-size: 14px; }
+    .chart-box svg { width: 100%; height: 105px; display: block; }
 
     /* Install Banner */
     .install-banner {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.12));
       border: 1px solid var(--green-border);
       border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
+      padding: 11px 13px;
+      margin-bottom: 11px;
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-
     .install-banner.show { display: flex; }
 
-    /* Bottom Navigation */
+    /* 5-Tab Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 40;
-      background: rgba(17, 24, 39, 0.96);
+      background: rgba(17, 24, 39, 0.97);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
-      padding: 6px 8px calc(8px + var(--safe-bottom));
+      padding: 5px 4px calc(7px + var(--safe-bottom));
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      max-width: 100%;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
     }
 
     .nav-btn {
@@ -554,39 +528,34 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      padding: 6px 4px;
-      border-radius: 10px;
-      font-size: 11px;
-      font-weight: 600;
+      padding: 5px 2px;
+      border-radius: 9px;
+      font-size: 10.5px;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .nav-btn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-    .nav-btn.active {
-      color: var(--green);
-      background: rgba(16, 185, 129, 0.1);
-    }
+    .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-btn.active { color: var(--green); background: rgba(16, 185, 129, 0.11); }
 
     /* Toast */
     .toast {
       position: fixed;
-      top: calc(64px + var(--safe-top));
+      top: calc(62px + var(--safe-top));
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
       background: #10b981;
       color: #022c22;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 13px;
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
       opacity: 0;
       pointer-events: none;
-      transition: 0.22s;
+      transition: 0.2s;
       z-index: 100;
     }
-
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .phase-box {
@@ -598,14 +567,13 @@
       color: var(--muted);
       margin-top: 10px;
     }
-
     .phase-box strong { color: var(--text); }
 
     .text-green { color: var(--green); }
     .text-red { color: var(--red); }
     .text-amber { color: var(--amber); }
     .text-blue { color: var(--blue); }
-    .muted { color: var(--muted); font-size: 12.5px; }
+    .muted { color: var(--muted); font-size: 12px; }
     .mt-8 { margin-top: 8px; }
     .mt-10 { margin-top: 10px; }
   </style>
@@ -615,12 +583,12 @@
     <div class="brand">
       <div class="brand-badge">+EV</div>
       <div>
-        <div class="brand-title">1xEV Checker</div>
-        <div class="brand-sub" id="statusSub">Offline Ready • PHP</div>
+        <div class="brand-title">1xEV Pro</div>
+        <div class="brand-sub" id="statusSub">All-in-One • Offline Ready</div>
       </div>
     </div>
     <button class="bankroll-pill num" onclick="switchTab('settings')" title="Bankroll &amp; Settings">
-      <span class="lbl">Bankroll</span>
+      <span class="lbl">BR</span>
       <span id="hdrBankroll">₱100.00</span>
     </button>
   </header>
@@ -628,33 +596,91 @@
   <div class="toast" id="toast">Saved</div>
 
   <main>
-    <!-- Native Install Banner (Android Chrome) -->
     <div class="install-banner" id="installBanner">
       <div>
-        <div style="font-weight:700;font-size:13.5px;">Add 1xEV to Home Screen</div>
-        <div style="font-size:11.5px;color:var(--muted);">Launch full-screen offline anytime.</div>
+        <div style="font-weight:700;font-size:13px;">Install 1xEV Pro on Home Screen</div>
+        <div style="font-size:11.5px;color:var(--muted);">Full-screen native mode &amp; offline support.</div>
       </div>
       <button class="btn btn-primary btn-sm" style="width:auto;" id="installBtn">Install</button>
     </div>
 
-    <!-- ==================== TAB 1: +EV CHECKER ==================== -->
-    <section id="view-ev" class="view active">
+    <!-- ==================== TAB 1: LIVE BOARD & AUTO +EV SCANNER ==================== -->
+    <section id="view-board" class="view active">
+      <!-- Sport Filter Strip -->
+      <div class="sport-strip" id="boardSportStrip">
+        <button class="sport-chip active" data-sport="NBA" onclick="selectBoardSport('NBA', this)">NBA</button>
+        <button class="sport-chip" data-sport="EPL" onclick="selectBoardSport('EPL', this)">Football (EPL)</button>
+        <button class="sport-chip" data-sport="UCL" onclick="selectBoardSport('UCL', this)">Champions League</button>
+        <button class="sport-chip" data-sport="LALIGA" onclick="selectBoardSport('LALIGA', this)">La Liga</button>
+        <button class="sport-chip" data-sport="TENNIS" onclick="selectBoardSport('TENNIS', this)">Tennis (ATP)</button>
+        <button class="sport-chip" data-sport="NFL" onclick="selectBoardSport('NFL', this)">NFL</button>
+        <button class="sport-chip" data-sport="BADMINTON" onclick="selectBoardSport('BADMINTON', this)">Badminton</button>
+        <button class="sport-chip" data-sport="ESPORTS" onclick="selectBoardSport('ESPORTS', this)">Esports</button>
+      </div>
+
+      <!-- Built-In Odds Scanner Card -->
       <div class="card">
         <div class="card-head">
-          <div class="card-title">Sharp Odds (Pinnacle / OddsPortal)</div>
+          <div class="card-title">In-App Sharp vs. 1xBet Scanner</div>
+          <span class="tag win" id="apiQuotaTag">Ready</span>
+        </div>
+
+        <div id="apiKeySetupBox">
+          <div class="muted" style="margin-bottom:8px;">
+            Optional: Paste a free <strong>The Odds API</strong> key (500 free scans/month) to pull live <strong>Pinnacle &amp; Sharp Consensus vs. 1xBet</strong> odds directly inside this app—no OddsPortal needed.
+          </div>
+          <div style="display:flex;gap:7px;">
+            <input type="text" id="oddsApiKeyInput" placeholder="Paste free API key (or leave blank)" style="font-size:13px;padding:8px 10px;" />
+            <button class="btn btn-secondary btn-sm" onclick="saveOddsApiKey()">Save</button>
+          </div>
+        </div>
+
+        <div class="btn-row mt-8" style="justify-content:space-between;align-items:center;">
+          <button class="btn btn-primary btn-sm" style="width:auto;flex:1;" onclick="fetchLiveOddsScan()">Scan Live +EV Odds</button>
+          <button class="btn btn-secondary btn-sm" onclick="fetchScheduleOnly()">Refresh Schedule</button>
+        </div>
+        <div class="muted mt-8" id="boardStatusMsg">Loading today's matchups...</div>
+      </div>
+
+      <!-- Live Matchups / Scanned +EV Results -->
+      <div id="boardResults"></div>
+    </section>
+
+    <!-- ==================== TAB 2: MULTI-SPORT +EV CHECKER ==================== -->
+    <section id="view-ev" class="view">
+      <!-- Sport Preset Bar -->
+      <div class="sport-strip" id="evSportStrip">
+        <button class="sport-chip active" onclick="applyEvPreset('NBA', this)">NBA</button>
+        <button class="sport-chip" onclick="applyEvPreset('Football', this)">Football (1X2)</button>
+        <button class="sport-chip" onclick="applyEvPreset('Football2W', this)">Football (2-Way/DNB)</button>
+        <button class="sport-chip" onclick="applyEvPreset('Tennis', this)">Tennis</button>
+        <button class="sport-chip" onclick="applyEvPreset('Badminton', this)">Badminton</button>
+        <button class="sport-chip" onclick="applyEvPreset('Esports', this)">Esports</button>
+        <button class="sport-chip" onclick="applyEvPreset('NFL', this)">NFL</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title" id="evCardTitle">Sharp Benchmark Odds</div>
           <div class="seg" id="evWaySeg">
             <button class="active" data-way="2" onclick="setEvWay(2)">2-Way</button>
             <button data-way="3" onclick="setEvWay(3)">3-Way</button>
           </div>
         </div>
 
+        <!-- 1-Tap Quick Paste -->
+        <div style="display:flex;gap:6px;margin-bottom:10px;">
+          <input type="text" id="quickPasteInput" placeholder="Quick paste: e.g. 1.80 2.08 1.95" style="font-size:13px;padding:8px 10px;" oninput="handleQuickPaste()" />
+          <button class="btn btn-secondary btn-sm" onclick="clearEvInputs()">Clear</button>
+        </div>
+
         <div id="sharpInputsGrid" class="grid-2">
           <div class="field">
-            <label><span>Side 1 (Over / Home)</span></label>
+            <label><span id="lblSide1">Side 1 (Over / Home)</span></label>
             <input type="number" id="sharp1" step="0.01" min="1.01" inputmode="decimal" placeholder="1.80" oninput="calcEV()" />
           </div>
           <div class="field">
-            <label><span>Side 2 (Under / Away)</span></label>
+            <label><span id="lblSide2">Side 2 (Under / Away)</span></label>
             <input type="number" id="sharp2" step="0.01" min="1.01" inputmode="decimal" placeholder="2.08" oninput="calcEV()" />
           </div>
           <div class="field" id="sharp3Wrap" style="display:none;">
@@ -664,28 +690,23 @@
         </div>
 
         <div class="pick-side-row" id="pickSideRow">
-          <button class="pick-side-btn active" data-side="1" onclick="setPickSide(1)">Betting Side 1</button>
-          <button class="pick-side-btn" data-side="2" onclick="setPickSide(2)">Betting Side 2</button>
+          <button class="pick-side-btn active" data-side="1" id="btnPick1" onclick="setPickSide(1)">Betting Side 1</button>
+          <button class="pick-side-btn" data-side="2" id="btnPick2" onclick="setPickSide(2)">Betting Side 2</button>
           <button class="pick-side-btn" data-side="3" id="pickSide3Btn" style="display:none;" onclick="setPickSide(3)">Betting Draw</button>
         </div>
 
         <div class="grid-2 mt-10">
           <div class="field">
-            <label><span>Your 1xBet Odds</span><span class="text-green">Decimal</span></label>
+            <label><span>1xBet Odds (Your Pick)</span><span class="text-green">Decimal</span></label>
             <input type="number" id="bookOdds" class="highlight-input" step="0.01" min="1.01" inputmode="decimal" placeholder="1.95" oninput="calcEV()" />
           </div>
           <div class="field">
-            <label><span>De-Vig Method</span></label>
+            <label><span>De-Vig Model</span></label>
             <select id="devigMethod" onchange="calcEV()">
               <option value="prop">Proportional (Std)</option>
-              <option value="power">Power (Longshots)</option>
+              <option value="power">Power (Favorites/Dogs)</option>
             </select>
           </div>
-        </div>
-
-        <div class="btn-row mt-8" style="justify-content:flex-end;">
-          <button class="btn btn-secondary btn-sm" onclick="loadEvExample()">Try Example</button>
-          <button class="btn btn-secondary btn-sm" onclick="clearEvInputs()">Clear</button>
         </div>
       </div>
 
@@ -695,7 +716,7 @@
           <div class="verdict-badge" id="evBadge">ENTER SHARP &amp; 1xBET ODDS</div>
           <div class="verdict-ev num" id="evPct">—</div>
         </div>
-        <div class="verdict-sub" id="evSub">Type both sides from Pinnacle/OddsPortal plus your 1xBet decimal price to check true edge.</div>
+        <div class="verdict-sub" id="evSub">Enter both sides of the sharp line plus your 1xBet decimal odds to calculate true edge.</div>
       </div>
 
       <!-- Key Stats -->
@@ -722,16 +743,16 @@
         </div>
       </div>
 
-      <!-- Quick Log to Tracker -->
+      <!-- Quick Log -->
       <div class="card">
         <div class="card-head">
-          <div class="card-title">Log This Straight Single</div>
-          <span class="muted">Saves locally on device</span>
+          <div class="card-title">Save Straight Single to Tracker</div>
+          <button class="btn btn-secondary btn-sm" onclick="loadEvExample()">Example</button>
         </div>
         <div class="grid-2">
           <div class="field">
-            <label>Match / Player Pick</label>
-            <input type="text" id="logPick" placeholder="e.g. Giannis O10.5 Reb" />
+            <label>Match / Selection</label>
+            <input type="text" id="logPick" placeholder="e.g. Celtics -4.5 / Alcaraz ML" />
           </div>
           <div class="field">
             <label>Sport</label>
@@ -739,7 +760,9 @@
               <option value="NBA">NBA</option>
               <option value="Football">Football</option>
               <option value="Tennis">Tennis</option>
+              <option value="Badminton">Badminton</option>
               <option value="Esports">Esports</option>
+              <option value="NFL">NFL</option>
               <option value="Other">Other</option>
             </select>
           </div>
@@ -763,7 +786,152 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: ARB SPLIT ==================== -->
+    <!-- ==================== TAB 3: PLAYER PROPS STUDIO ==================== -->
+    <section id="view-props" class="view">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Player Props Studio</div>
+          <div class="seg" id="propModeSeg">
+            <button class="active" data-pmode="chart" onclick="setPropMode('chart')">L10 Hit-Rate Chart</button>
+            <button data-pmode="mismatch" onclick="setPropMode('mismatch')">Line Mismatch</button>
+          </div>
+        </div>
+
+        <!-- SUB-MODE A: STATRA / PROPTRACKR STYLE BAR CHART & LINE SLIDER -->
+        <div id="propChartMode">
+          <div class="grid-2">
+            <div class="field">
+              <label>Player &amp; Stat</label>
+              <input type="text" id="propPlayerName" value="Giannis — Rebounds" oninput="calcPropChart()" />
+            </div>
+            <div class="field">
+              <label>Sport Preset</label>
+              <select id="propSportPreset" onchange="applyPropPreset()">
+                <option value="NBA_REB">NBA Rebounds</option>
+                <option value="NBA_PTS">NBA Points</option>
+                <option value="NBA_AST">NBA Assists</option>
+                <option value="NBA_PRA">NBA Pts+Reb+Ast</option>
+                <option value="NBA_3PM">NBA 3-Pointers</option>
+                <option value="FB_SOT">Football Shots on Target</option>
+                <option value="NFL_YDS">NFL Rec/Rush Yards</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field mt-8">
+            <label><span>Recent Game Logs (Oldest &rarr; Latest)</span><span class="text-blue" id="propGamesCount">10 games</span></label>
+            <input type="text" id="propLogsInput" value="9, 11, 14, 8, 12, 13, 10, 15, 11, 13" placeholder="e.g. 9, 11, 14, 8, 12, 13, 10, 15, 11, 13" oninput="calcPropChart()" />
+          </div>
+
+          <!-- Interactive 1xBet Target Line Stepper -->
+          <div class="line-stepper mt-8">
+            <button class="step-btn" onclick="stepPropLine(-0.5)">−</button>
+            <div style="text-align:center;">
+              <div class="metric-lbl">1xBet Target Line (Slide to Alt Line)</div>
+              <div class="num" style="font-size:20px;font-weight:800;color:var(--blue);" id="propLineDisplay">10.5</div>
+            </div>
+            <button class="step-btn" onclick="stepPropLine(0.5)">+</button>
+          </div>
+
+          <!-- Visual Green/Red Bar Chart -->
+          <div class="prop-chart-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="metric-lbl" id="propChartHeader">L10 Hit Rate: —</span>
+              <span class="metric-lbl num" id="propAvgHeader">Avg: —</span>
+            </div>
+            <svg id="propBarSvg" viewBox="0 0 320 120" style="width:100%;height:120px;display:block;"></svg>
+          </div>
+
+          <!-- Situational Context Modifiers (Avoid the "Last-10" Trap) -->
+          <div class="metric-lbl">Situational Context Filters (Adjusts True Probability):</div>
+          <div class="context-chips" id="ctxChips">
+            <button class="ctx-chip" data-adj="0.08" onclick="toggleCtxChip(this)">Star Teammate OUT (+8%)</button>
+            <button class="ctx-chip" data-adj="0.05" onclick="toggleCtxChip(this)">Weak Opponent Def (+5%)</button>
+            <button class="ctx-chip" data-adj="0.03" onclick="toggleCtxChip(this)">Home / Rest Edge (+3%)</button>
+            <button class="ctx-chip" data-adj="-0.06" onclick="toggleCtxChip(this)">Back-to-Back Fatigue (-6%)</button>
+            <button class="ctx-chip" data-adj="-0.08" onclick="toggleCtxChip(this)">Blowout Risk (-8%)</button>
+          </div>
+
+          <div class="grid-2 mt-10">
+            <div class="field">
+              <label>Pick Direction</label>
+              <select id="propDir" onchange="calcPropChart()">
+                <option value="OVER">OVER Line</option>
+                <option value="UNDER">UNDER Line</option>
+              </select>
+            </div>
+            <div class="field">
+              <label><span>1xBet Odds</span><span class="text-green">Decimal</span></label>
+              <input type="number" id="propBookOdds" class="highlight-input" value="1.90" step="0.01" min="1.01" inputmode="decimal" oninput="calcPropChart()" />
+            </div>
+          </div>
+
+          <div class="verdict mt-10" id="propVerdict">
+            <div class="verdict-top">
+              <div class="verdict-badge" id="propBadge">PROP EDGE ANALYSIS</div>
+              <div class="verdict-ev num" id="propEvPct">—</div>
+            </div>
+            <div class="verdict-sub" id="propSub">—</div>
+          </div>
+
+          <button class="btn btn-primary" onclick="logPropBet()">+ Save Player Prop to Tracker</button>
+        </div>
+
+        <!-- SUB-MODE B: THRESHOLD MISMATCH CHECKER (E.G. SHARP 10.5 VS 1XBET 9.5) -->
+        <div id="propMismatchMode" style="display:none;">
+          <p class="muted" style="margin-top:0;">
+            Use this when <strong>1xBet lags behind</strong> and still offers a softer stat threshold than the sharp market (for example, market moved to <strong>10.5 Rebounds</strong> while 1xBet is still at <strong>9.5 Rebounds</strong>).
+          </p>
+          <div class="grid-2">
+            <div class="field">
+              <label>Sharp / Consensus Line</label>
+              <input type="number" id="mmSharpLine" value="10.5" step="0.5" inputmode="decimal" oninput="calcMismatch()" />
+            </div>
+            <div class="field">
+              <label>1xBet Line (Softer)</label>
+              <input type="number" id="mmBookLine" value="9.5" step="0.5" inputmode="decimal" oninput="calcMismatch()" />
+            </div>
+          </div>
+          <div class="grid-2 mt-8">
+            <div class="field">
+              <label>Sharp Odds (On Sharp Line)</label>
+              <input type="number" id="mmSharpOdds" value="1.85" step="0.01" min="1.01" inputmode="decimal" oninput="calcMismatch()" />
+            </div>
+            <div class="field">
+              <label>1xBet Odds (On 1xBet Line)</label>
+              <input type="number" id="mmBookOdds" class="highlight-input" value="1.90" step="0.01" min="1.01" inputmode="decimal" oninput="calcMismatch()" />
+            </div>
+          </div>
+          <div class="grid-2 mt-8">
+            <div class="field">
+              <label>Direction</label>
+              <select id="mmDir" onchange="calcMismatch()">
+                <option value="OVER">OVER</option>
+                <option value="UNDER">UNDER</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Stat Scale</label>
+              <select id="mmScale" onchange="calcMismatch()">
+                <option value="low">Low Count (Reb / Ast / 3PM / Shots)</option>
+                <option value="med">Medium (NBA Points / PRA)</option>
+                <option value="high">High (NFL Yards)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="verdict mt-10" id="mmVerdict">
+            <div class="verdict-top">
+              <div class="verdict-badge" id="mmBadge">THRESHOLD EDGE</div>
+              <div class="verdict-ev num" id="mmEvPct">—</div>
+            </div>
+            <div class="verdict-sub" id="mmSub">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ARBITRAGE SPLIT ==================== -->
     <section id="view-arb" class="view">
       <div class="card">
         <div class="card-head">
@@ -840,8 +1008,9 @@
       <div id="arbResults"></div>
     </section>
 
-    <!-- ==================== TAB 3: BET & CLV TRACKER ==================== -->
-    <section id="view-tracker" class="view">
+    <!-- ==================== TAB 5: TRACKER & BANKROLL ==================== -->
+    <section id="view-settings" class="view">
+      <!-- Summary Stats -->
       <div class="metrics">
         <div class="metric-box">
           <div class="metric-lbl">Net Profit / ROI</div>
@@ -865,7 +1034,7 @@
         </div>
       </div>
 
-      <!-- Bankroll Curve -->
+      <!-- Bankroll History Chart -->
       <div class="chart-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
           <span class="metric-lbl">Bankroll History (Settled Bets)</span>
@@ -874,23 +1043,7 @@
         <svg id="bankrollChart" viewBox="0 0 320 100" preserveAspectRatio="none"></svg>
       </div>
 
-      <!-- Filters -->
-      <div class="card" style="padding:10px 12px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div class="seg" id="trackerFilterSeg">
-            <button class="active" onclick="setTrackerFilter('ALL', this)">All</button>
-            <button onclick="setTrackerFilter('PENDING', this)">Pending</button>
-            <button onclick="setTrackerFilter('SETTLED', this)">Settled</button>
-          </div>
-          <button class="btn btn-secondary btn-sm" onclick="exportCSV()">Export CSV</button>
-        </div>
-      </div>
-
-      <div id="betList"></div>
-    </section>
-
-    <!-- ==================== TAB 4: BANKROLL, LINKS & BACKUP ==================== -->
-    <section id="view-settings" class="view">
+      <!-- Bankroll & Staking Settings -->
       <div class="card">
         <div class="card-head">
           <div class="card-title">Bankroll &amp; Staking Engine</div>
@@ -925,75 +1078,55 @@
             </select>
           </div>
         </div>
-
         <div class="phase-box" id="phaseStatusBox"></div>
       </div>
 
-      <!-- Quick Daily Links -->
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">Daily Research Shortcuts</div>
-        </div>
-        <div class="quick-links">
-          <a class="qlink" href="https://www.oddsportal.com/" target="_blank" rel="noopener"><span>OddsPortal</span><span class="arrow">↗</span></a>
-          <a class="qlink" href="https://www.pinnacle.com/" target="_blank" rel="noopener"><span>Pinnacle</span><span class="arrow">↗</span></a>
-          <a class="qlink" href="https://en.surebet.com/valuebets" target="_blank" rel="noopener"><span>Surebet Value</span><span class="arrow">↗</span></a>
-          <a class="qlink" href="https://statra.app/" target="_blank" rel="noopener"><span>Statra.app</span><span class="arrow">↗</span></a>
-          <a class="qlink" href="https://www.bettingpros.com/nba/props/" target="_blank" rel="noopener"><span>BettingPros</span><span class="arrow">↗</span></a>
-          <a class="qlink" href="https://www.sofascore.com/" target="_blank" rel="noopener"><span>SofaScore Live</span><span class="arrow">↗</span></a>
-        </div>
-      </div>
-
-      <!-- Backup & Restore -->
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">Long-Term Data Backup</div>
-        </div>
-        <p class="muted" style="margin-top:0;">
-          Your bet log is saved permanently inside this browser. Export a JSON backup weekly so you never lose your history if you switch phones or clear browser data.
-        </p>
-        <div class="btn-row">
-          <button class="btn btn-secondary btn-sm" onclick="exportBackupJSON()">Download Backup (.json)</button>
-          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('importFile').click()">Restore Backup</button>
-          <button class="btn btn-secondary btn-sm" onclick="exportCSV()">Export CSV</button>
-          <input type="file" id="importFile" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)" />
-        </div>
-        <div class="btn-row mt-10">
-          <button class="btn btn-danger btn-sm" onclick="clearAllBets()">Reset Bet History</button>
+      <!-- Bet Filter & Backup -->
+      <div class="card" style="padding:10px 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <div class="seg" id="trackerFilterSeg">
+            <button class="active" onclick="setTrackerFilter('ALL', this)">All</button>
+            <button onclick="setTrackerFilter('PENDING', this)">Pending</button>
+            <button onclick="setTrackerFilter('SETTLED', this)">Settled</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-secondary btn-sm" onclick="exportBackupJSON()">Backup</button>
+            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('importFile').click()">Restore</button>
+            <button class="btn btn-secondary btn-sm" onclick="exportCSV()">CSV</button>
+            <input type="file" id="importFile" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)" />
+          </div>
         </div>
       </div>
 
-      <!-- Home Screen Guide -->
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">Add to Phone Home Screen</div>
-        </div>
-        <div class="muted" style="line-height:1.6;">
-          <strong style="color:var(--text);">Android (Chrome):</strong> Tap the <strong>⋮</strong> menu (top-right) &rarr; <strong>Add to Home screen</strong> &rarr; <strong>Install</strong>.<br/>
-          <strong style="color:var(--text);">iPhone (Safari):</strong> Tap the <strong>Share</strong> icon (bottom bar) &rarr; <strong>Add to Home Screen</strong> &rarr; <strong>Add</strong>.<br/>
-          Once installed, this app opens full-screen like a native app and works even offline.
-        </div>
+      <div id="betList"></div>
+
+      <div class="btn-row mt-8" style="justify-content:flex-end;">
+        <button class="btn btn-danger btn-sm" onclick="clearAllBets()">Reset Bet History</button>
       </div>
     </section>
   </main>
 
-  <!-- Bottom Tab Navigation -->
+  <!-- 5-Tab Bottom Navigation -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="ev" onclick="switchTab('ev')">
+    <button class="nav-btn active" data-tab="board" onclick="switchTab('board')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      <span>Live Board</span>
+    </button>
+    <button class="nav-btn" data-tab="ev" onclick="switchTab('ev')">
       <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
       <span>+EV Check</span>
+    </button>
+    <button class="nav-btn" data-tab="props" onclick="switchTab('props')">
+      <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+      <span>Props</span>
     </button>
     <button class="nav-btn" data-tab="arb" onclick="switchTab('arb')">
       <svg viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
       <span>Arb Split</span>
     </button>
-    <button class="nav-btn" data-tab="tracker" onclick="switchTab('tracker')">
+    <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10"/><path d="M7 13h6"/><path d="M7 17h4"/></svg>
       <span>Tracker</span>
-    </button>
-    <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      <span>Bankroll</span>
     </button>
   </nav>
 
@@ -1001,13 +1134,18 @@
     // ==================== STATE & STORAGE ====================
     const STORE_KEY_BETS = '1xev_bets_v1';
     const STORE_KEY_SETTINGS = '1xev_settings_v1';
+    const STORE_KEY_API = '1xev_odds_apikey_v1';
 
     let state = {
+      boardSport: 'NBA',
       evWay: 2,
       pickSide: 1,
       arbWay: 2,
+      propLine: 10.5,
       trackerFilter: 'ALL',
       lastCalc: null,
+      lastPropCalc: null,
+      oddsApiKey: '',
       settings: {
         startBankroll: 100,
         mode: 'micro',
@@ -1023,20 +1161,14 @@
         if (s) state.settings = Object.assign(state.settings, JSON.parse(s));
         const b = localStorage.getItem(STORE_KEY_BETS);
         if (b) state.bets = JSON.parse(b);
-      } catch (e) {
-        console.warn('Storage read error:', e);
-      }
+        const k = localStorage.getItem(STORE_KEY_API);
+        if (k) state.oddsApiKey = k;
+      } catch (e) {}
     }
 
-    function persistBets() {
-      try { localStorage.setItem(STORE_KEY_BETS, JSON.stringify(state.bets)); } catch (e) {}
-    }
+    function persistBets() { try { localStorage.setItem(STORE_KEY_BETS, JSON.stringify(state.bets)); } catch (e) {} }
+    function persistSettings() { try { localStorage.setItem(STORE_KEY_SETTINGS, JSON.stringify(state.settings)); } catch (e) {} }
 
-    function persistSettings() {
-      try { localStorage.setItem(STORE_KEY_SETTINGS, JSON.stringify(state.settings)); } catch (e) {}
-    }
-
-    // ==================== HELPERS ====================
     function fmtPhp(n) {
       const sign = n < 0 ? '-' : '';
       return sign + '₱' + Math.abs(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1054,6 +1186,10 @@
       window._toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
     }
 
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
     function getCurrentBankroll() {
       let br = Number(state.settings.startBankroll) || 100;
       for (const b of state.bets) {
@@ -1065,15 +1201,13 @@
 
     function roundToStep(val, step) {
       if (!step || step <= 0) return Math.round(val * 100) / 100;
-      const r = Math.round(val / step) * step;
-      return Math.max(step, r);
+      return Math.max(step, Math.round(val / step) * step);
     }
 
     function getRecommendedStake(evPct, trueProb, bookOdds) {
       const br = getCurrentBankroll();
       const mode = state.settings.mode;
       const step = Number(state.settings.roundStep) || 5;
-
       if (evPct <= 0) return { stake: 0, label: 'Pass (Negative EV)' };
 
       if (mode === 'micro') {
@@ -1082,15 +1216,9 @@
         if (br < 1000) return { stake: roundToStep(br * 0.03, step), label: 'Phase 2B: 3% of BR' };
         return { stake: roundToStep(br * 0.02, step), label: 'Phase 3: 2% of BR' };
       }
+      if (mode === 'flat15') return { stake: Math.max(10, roundToStep(br * 0.015, step)), label: 'Flat 1.5% Unit' };
+      if (mode === 'flat20') return { stake: Math.max(10, roundToStep(br * 0.02, step)), label: 'Flat 2.0% Unit' };
 
-      if (mode === 'flat15') {
-        return { stake: Math.max(10, roundToStep(br * 0.015, step)), label: 'Flat 1.5% Unit' };
-      }
-      if (mode === 'flat20') {
-        return { stake: Math.max(10, roundToStep(br * 0.02, step)), label: 'Flat 2.0% Unit' };
-      }
-
-      // Kelly Criterion
       const fullKelly = (trueProb * bookOdds - 1) / (bookOdds - 1);
       const mult = mode === 'hkelly' ? 0.5 : 0.25;
       const cappedFrac = Math.min(0.05, Math.max(0, fullKelly * mult));
@@ -1099,25 +1227,289 @@
       return { stake, label: (mode === 'hkelly' ? 'Half' : 'Quarter') + ' Kelly (' + (cappedFrac * 100).toFixed(1) + '%)' };
     }
 
-    // ==================== NAVIGATION ====================
     function switchTab(tab) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById('view-' + tab).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === tab);
-      });
-      if (tab === 'tracker') renderTracker();
-      if (tab === 'settings') renderSettings();
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'settings') { renderSettings(); renderTracker(); }
       if (tab === 'ev') calcEV();
+      if (tab === 'props') { calcPropChart(); calcMismatch(); }
       if (tab === 'arb') calcArb();
     }
 
     function updateHeaderBankroll() {
-      const br = getCurrentBankroll();
-      document.getElementById('hdrBankroll').textContent = fmtPhp(br);
+      document.getElementById('hdrBankroll').textContent = fmtPhp(getCurrentBankroll());
     }
 
-    // ==================== TAB 1: +EV CHECKER ====================
+    // ==================== TAB 1: LIVE BOARD & AUTO SCANNER ====================
+    const SPORT_META = {
+      NBA:       { oddsKey: 'basketball_nba', espn: 'basketball/nba', logSport: 'NBA', way: 2 },
+      EPL:       { oddsKey: 'soccer_epl', espn: 'soccer/eng.1', logSport: 'Football', way: 3 },
+      UCL:       { oddsKey: 'soccer_uefa_champs_league', espn: 'soccer/uefa.champions', logSport: 'Football', way: 3 },
+      LALIGA:    { oddsKey: 'soccer_spain_la_liga', espn: 'soccer/esp.1', logSport: 'Football', way: 3 },
+      TENNIS:    { oddsKey: 'tennis_atp_french_open', espn: 'tennis/atp', logSport: 'Tennis', way: 2 },
+      NFL:       { oddsKey: 'americanfootball_nfl', espn: 'football/nfl', logSport: 'NFL', way: 2 },
+      BADMINTON: { oddsKey: null, espn: null, logSport: 'Badminton', way: 2 },
+      ESPORTS:   { oddsKey: null, espn: null, logSport: 'Esports', way: 2 }
+    };
+
+    function saveOddsApiKey() {
+      const val = document.getElementById('oddsApiKeyInput').value.trim();
+      state.oddsApiKey = val;
+      try { localStorage.setItem(STORE_KEY_API, val); } catch (e) {}
+      document.getElementById('apiQuotaTag').textContent = val ? 'API Key Saved' : 'Free Schedule';
+      showToast(val ? 'API Key saved ✓' : 'Key cleared');
+      if (val) fetchLiveOddsScan();
+    }
+
+    function selectBoardSport(sport, btn) {
+      state.boardSport = sport;
+      document.querySelectorAll('#boardSportStrip .sport-chip').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (state.oddsApiKey && SPORT_META[sport].oddsKey) {
+        fetchLiveOddsScan();
+      } else {
+        fetchScheduleOnly();
+      }
+    }
+
+    async function fetchScheduleOnly() {
+      const meta = SPORT_META[state.boardSport];
+      const msgEl = document.getElementById('boardStatusMsg');
+      const resEl = document.getElementById('boardResults');
+
+      if (!meta || !meta.espn) {
+        msgEl.textContent = `${state.boardSport}: Open +EV Check or Props tab to analyze 2-Way Moneyline, Map/Set Handicap, or Player Props.`;
+        resEl.innerHTML = `
+          <div class="card">
+            <div style="font-weight:700;margin-bottom:6px;">${state.boardSport} Quick Workflow</div>
+            <div class="muted" style="line-height:1.55;">
+              1. Check 2-Way Match Winner or Map/Set Handicap odds.<br/>
+              2. Tap below to open <strong>+EV Check</strong> pre-configured for ${state.boardSport}.
+            </div>
+            <button class="btn btn-primary btn-sm mt-10" onclick="jumpToEvWithMatch('', '${meta ? meta.logSport : 'Other'}', 2)">Open ${state.boardSport} +EV Checker</button>
+          </div>`;
+        return;
+      }
+
+      msgEl.textContent = `Fetching live ${state.boardSport} matchups...`;
+      try {
+        const resp = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${meta.espn}/scoreboard`);
+        const data = await resp.json();
+        const events = data.events || [];
+        if (!events.length) {
+          msgEl.textContent = `No ${state.boardSport} games listed on today's scoreboard.`;
+          resEl.innerHTML = '';
+          return;
+        }
+        msgEl.textContent = `Showing ${events.length} ${state.boardSport} games (Tap any match to check +EV or Props):`;
+        resEl.innerHTML = events.map(ev => {
+          const comp = ev.competitions && ev.competitions[0];
+          const competitors = comp ? comp.competitors : [];
+          const home = competitors.find(c => c.homeAway === 'home') || competitors[0];
+          const away = competitors.find(c => c.homeAway === 'away') || competitors[1];
+          const matchName = away && home ? `${away.team.shortDisplayName} @ ${home.team.shortDisplayName}` : ev.name;
+          const dt = new Date(ev.date);
+          const timeStr = dt.toLocaleDateString('en-PH', { month: 'short', day: 'numeric' }) + ' • ' +
+                          dt.toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' });
+          const status = ev.status && ev.status.type ? ev.status.type.shortDetail : '';
+          const oddsNote = comp && comp.odds && comp.odds[0] ? comp.odds[0].details : '';
+
+          return `
+            <div class="match-card">
+              <div class="match-head">
+                <div>
+                  <div class="match-teams">${escapeHtml(matchName)}</div>
+                  <div class="match-time">${timeStr} ${status ? '• ' + escapeHtml(status) : ''} ${oddsNote ? '• Line: ' + escapeHtml(oddsNote) : ''}</div>
+                </div>
+              </div>
+              <div class="btn-row mt-8">
+                <button class="btn btn-secondary btn-sm" style="flex:1;" onclick="jumpToEvWithMatch('${escapeHtml(matchName).replace(/'/g, "\\'")}', '${meta.logSport}', ${meta.way})">Check Game +EV</button>
+                <button class="btn btn-secondary btn-sm" style="flex:1;" onclick="jumpToPropsWithPlayer('${escapeHtml(matchName).replace(/'/g, "\\'")}')">Player Prop Chart</button>
+              </div>
+            </div>`;
+        }).join('');
+      } catch (e) {
+        msgEl.textContent = 'Offline or scoreboard unavailable — manual +EV & Props tabs work 100% offline.';
+      }
+    }
+
+    async function fetchLiveOddsScan() {
+      const meta = SPORT_META[state.boardSport];
+      const msgEl = document.getElementById('boardStatusMsg');
+      const resEl = document.getElementById('boardResults');
+
+      if (!state.oddsApiKey) {
+        showToast('Add a free Odds API key or use manual tabs');
+        fetchScheduleOnly();
+        return;
+      }
+      if (!meta || !meta.oddsKey) {
+        fetchScheduleOnly();
+        return;
+      }
+
+      msgEl.textContent = `Scanning Pinnacle & sharp consensus vs. 1xBet for ${state.boardSport}...`;
+      try {
+        const url = `https://api.the-odds-api.com/v4/sports/${meta.oddsKey}/odds/?apiKey=${encodeURIComponent(state.oddsApiKey)}&regions=eu,us&markets=h2h,totals&oddsFormat=decimal`;
+        const resp = await fetch(url);
+        const rem = resp.headers.get('x-requests-remaining');
+        if (rem) document.getElementById('apiQuotaTag').textContent = `${rem} scans left`;
+
+        if (!resp.ok) throw new Error('API key invalid or quota reached');
+        const games = await resp.json();
+
+        const opportunities = [];
+        for (const g of games) {
+          const books = g.bookmakers || [];
+          const sharpBook = books.find(b => b.key === 'pinnacle') || books.find(b => b.key === 'betfair_ex_eu') || books[0];
+          const oneX = books.find(b => b.key === 'onexbet');
+          if (!sharpBook || !oneX) continue;
+
+          for (const mktKey of ['h2h', 'totals']) {
+            const sMkt = sharpBook.markets.find(m => m.key === mktKey);
+            const bMkt = oneX.markets.find(m => m.key === mktKey);
+            if (!sMkt || !bMkt || sMkt.outcomes.length < 2) continue;
+
+            const invSum = sMkt.outcomes.reduce((acc, o) => acc + (1 / o.price), 0);
+            for (const sOut of sMkt.outcomes) {
+              const bOut = bMkt.outcomes.find(o => o.name === sOut.name && (o.point === sOut.point));
+              if (!bOut) continue;
+              const trueProb = (1 / sOut.price) / invSum;
+              const fairOdds = 1 / trueProb;
+              const evPct = ((trueProb * bOut.price) - 1) * 100;
+              const label = sOut.point !== undefined ? `${sOut.name} ${sOut.point}` : sOut.name;
+              opportunities.push({
+                match: `${g.away_team} @ ${g.home_team}`,
+                time: g.commence_time,
+                market: mktKey === 'h2h' ? 'Moneyline / 1X2' : 'Game Total',
+                pick: label,
+                sharpName: sharpBook.title,
+                sharpOdds: sOut.price,
+                allSharp: sMkt.outcomes.map(o => o.price),
+                bookOdds: bOut.price,
+                fairOdds,
+                evPct,
+                sport: meta.logSport
+              });
+            }
+          }
+        }
+
+        opportunities.sort((a, b) => b.evPct - a.evPct);
+        if (!opportunities.length) {
+          msgEl.textContent = `No simultaneous Pinnacle + 1xBet lines open right now for ${state.boardSport}.`;
+          fetchScheduleOnly();
+          return;
+        }
+
+        const top = opportunities.slice(0, 20);
+        const evCount = top.filter(o => o.evPct >= state.settings.minEv).length;
+        msgEl.textContent = `Scanned ${games.length} matches • Found ${evCount} +EV plays (≥ +${state.settings.minEv}%):`;
+
+        resEl.innerHTML = top.map(o => {
+          const isHit = o.evPct >= state.settings.minEv;
+          const dt = new Date(o.time);
+          const timeStr = dt.toLocaleDateString('en-PH', { month: 'short', day: 'numeric' }) + ' ' +
+                          dt.toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' });
+          const sharpStr = o.allSharp.join(' ');
+          return `
+            <div class="match-card ${isHit ? 'ev-hit' : ''}">
+              <div class="match-head">
+                <div>
+                  <div class="match-teams">${escapeHtml(o.pick)}</div>
+                  <div class="match-time">${escapeHtml(o.match)} • ${timeStr}</div>
+                </div>
+                <span class="tag ${isHit ? 'win' : (o.evPct > 0 ? 'push' : 'loss')}">${o.evPct >= 0 ? '+' : ''}${o.evPct.toFixed(2)}% EV</span>
+              </div>
+              <div class="odds-compare-grid num">
+                <div class="odds-pill-box">
+                  <div class="muted">${escapeHtml(o.sharpName)} Fair</div>
+                  <div><strong>${o.fairOdds.toFixed(2)}</strong> <span class="muted">(Listed ${o.sharpOdds.toFixed(2)})</span></div>
+                </div>
+                <div class="odds-pill-box">
+                  <div class="muted">1xBet Live Price</div>
+                  <div class="${isHit ? 'text-green' : ''}"><strong>${o.bookOdds.toFixed(2)}</strong></div>
+                </div>
+              </div>
+              <button class="btn btn-secondary btn-sm mt-8" style="width:100%;"
+                onclick="loadScannedPlay('${escapeHtml(o.match + ' — ' + o.pick).replace(/'/g, "\\'")}', '${o.sport}', '${sharpStr}', ${o.bookOdds})">
+                Load into +EV &amp; Log Bet
+              </button>
+            </div>`;
+        }).join('');
+      } catch (e) {
+        msgEl.textContent = 'Live odds scan unavailable (check API key or network). Showing free schedule:';
+        fetchScheduleOnly();
+      }
+    }
+
+    function jumpToEvWithMatch(matchName, sport, way) {
+      switchTab('ev');
+      setEvWay(way || 2);
+      document.getElementById('logSport').value = sport || 'NBA';
+      if (matchName) document.getElementById('logPick').value = matchName;
+    }
+
+    function jumpToPropsWithPlayer(matchName) {
+      switchTab('props');
+      setPropMode('chart');
+      if (matchName) document.getElementById('propPlayerName').value = matchName + ' — Player';
+    }
+
+    function loadScannedPlay(pickLabel, sport, sharpOddsStr, bookOdds) {
+      switchTab('ev');
+      document.getElementById('logPick').value = pickLabel;
+      document.getElementById('logSport').value = sport;
+      const parts = sharpOddsStr.split(' ').map(Number).filter(n => n > 1);
+      setEvWay(parts.length === 3 ? 3 : 2);
+      if (parts[0]) document.getElementById('sharp1').value = parts[0];
+      if (parts[1]) document.getElementById('sharp2').value = parts[1];
+      if (parts[2]) document.getElementById('sharp3').value = parts[2];
+      document.getElementById('bookOdds').value = bookOdds;
+      calcEV();
+    }
+
+    // ==================== TAB 2: MULTI-SPORT +EV CHECKER ====================
+    function applyEvPreset(preset, btn) {
+      document.querySelectorAll('#evSportStrip .sport-chip').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const map = {
+        NBA:        { way: 2, s1: 'Side 1 (Over / Home)', s2: 'Side 2 (Under / Away)', b1: 'Betting Side 1', b2: 'Betting Side 2', sport: 'NBA' },
+        Football:   { way: 3, s1: 'Home Win (1)', s2: 'Away Win (2)', b1: 'Betting Home (1)', b2: 'Betting Away (2)', sport: 'Football' },
+        Football2W: { way: 2, s1: 'Side 1 (AH / Over / 1X)', s2: 'Side 2 (AH / Under / 2)', b1: 'Betting Side 1', b2: 'Betting Side 2', sport: 'Football' },
+        Tennis:     { way: 2, s1: 'Player 1 (ML / Over)', s2: 'Player 2 (ML / Under)', b1: 'Betting Player 1', b2: 'Betting Player 2', sport: 'Tennis' },
+        Badminton:  { way: 2, s1: 'Player/Pair 1', s2: 'Player/Pair 2', b1: 'Betting Side 1', b2: 'Betting Side 2', sport: 'Badminton' },
+        Esports:    { way: 2, s1: 'Team 1 (ML / Map)', s2: 'Team 2 (ML / Map)', b1: 'Betting Team 1', b2: 'Betting Team 2', sport: 'Esports' },
+        NFL:        { way: 2, s1: 'Side 1 (Spread / Over)', s2: 'Side 2 (Spread / Under)', b1: 'Betting Side 1', b2: 'Betting Side 2', sport: 'NFL' }
+      };
+      const cfg = map[preset] || map.NBA;
+      setEvWay(cfg.way);
+      document.getElementById('lblSide1').textContent = cfg.s1;
+      document.getElementById('lblSide2').textContent = cfg.s2;
+      document.getElementById('btnPick1').textContent = cfg.b1;
+      document.getElementById('btnPick2').textContent = cfg.b2;
+      document.getElementById('logSport').value = cfg.sport;
+    }
+
+    function handleQuickPaste() {
+      const raw = document.getElementById('quickPasteInput').value;
+      const nums = (raw.match(/\d+\.\d+/g) || []).map(Number).filter(n => n > 1.001);
+      if (state.evWay === 2 && nums.length >= 2) {
+        document.getElementById('sharp1').value = nums[0];
+        document.getElementById('sharp2').value = nums[1];
+        if (nums[2]) document.getElementById('bookOdds').value = nums[2];
+        calcEV();
+      } else if (state.evWay === 3 && nums.length >= 3) {
+        document.getElementById('sharp1').value = nums[0];
+        document.getElementById('sharp2').value = nums[1];
+        document.getElementById('sharp3').value = nums[2];
+        if (nums[3]) document.getElementById('bookOdds').value = nums[3];
+        calcEV();
+      }
+    }
+
     function setEvWay(w) {
       state.evWay = w;
       document.querySelectorAll('#evWaySeg button').forEach(b => b.classList.toggle('active', Number(b.dataset.way) === w));
@@ -1166,7 +1558,7 @@
         verdict.className = 'verdict';
         badge.textContent = 'ENTER SHARP & 1xBET ODDS';
         evPctEl.textContent = '—';
-        sub.textContent = 'Type both sides from Pinnacle/OddsPortal plus your 1xBet decimal price to check true edge.';
+        sub.textContent = 'Enter both sides of the sharp line plus your 1xBet decimal odds to calculate true edge.';
         document.getElementById('mFairOdds').textContent = '—';
         document.getElementById('mTrueProb').textContent = 'True Prob: —';
         document.getElementById('mStake').textContent = '—';
@@ -1182,15 +1574,11 @@
       const overround = rawProbs.reduce((a, b) => a + b, 0);
       const vigPct = (overround - 1) * 100;
 
-      let trueProbs;
-      if (method === 'power' && overround > 1) {
-        trueProbs = powerDevig(oddsArr);
-      } else {
-        trueProbs = rawProbs.map(p => p / overround);
-      }
+      const trueProbs = (method === 'power' && overround > 1)
+        ? powerDevig(oddsArr)
+        : rawProbs.map(p => p / overround);
 
-      const idx = state.pickSide - 1;
-      const trueProb = trueProbs[idx];
+      const trueProb = trueProbs[state.pickSide - 1];
       const fairOdds = 1 / trueProb;
       const evFrac = (trueProb * book) - 1;
       const evPct = evFrac * 100;
@@ -1201,16 +1589,12 @@
       const evPhp = rec.stake > 0 ? rec.stake * evFrac : 100 * evFrac;
 
       state.lastCalc = { book, fairOdds, trueProb, evPct, vigPct, recStake: rec.stake };
+      if (rec.stake > 0) document.getElementById('logStake').value = rec.stake;
 
-      // Fill log stake automatically if user hasn't typed a custom one
-      const logStakeEl = document.getElementById('logStake');
-      if (rec.stake > 0) logStakeEl.value = rec.stake;
-
-      // Update Verdict UI
       if (evPct >= minTarget) {
         verdict.className = 'verdict good';
         badge.textContent = evPct >= 4 ? 'STRONG +EV PLAY (SINGLE)' : 'GREEN LIGHT: +EV SINGLE';
-        sub.textContent = `1xBet (${book.toFixed(2)}) beats fair odds (${fairOdds.toFixed(2)}). Place a straight single — skip accumulators.`;
+        sub.textContent = `1xBet (${book.toFixed(2)}) beats fair odds (${fairOdds.toFixed(2)}). Place a straight single — skip parlays.`;
       } else if (evPct > 0) {
         verdict.className = 'verdict warn';
         badge.textContent = 'THIN EDGE (BELOW TARGET)';
@@ -1218,7 +1602,7 @@
       } else {
         verdict.className = 'verdict bad';
         badge.textContent = 'RED LIGHT: SKIP THIS LINE';
-        sub.textContent = `1xBet (${book.toFixed(2)}) is worse than true fair odds (${fairOdds.toFixed(2)}). Wait for a better price.`;
+        sub.textContent = `1xBet (${book.toFixed(2)}) is worse than fair odds (${fairOdds.toFixed(2)}). Wait for a better price.`;
       }
 
       evPctEl.textContent = (evPct >= 0 ? '+' : '') + evPct.toFixed(2) + '%';
@@ -1233,7 +1617,7 @@
       document.getElementById('mMinOdds').textContent = `Need ≥ ${minOddsNeeded.toFixed(2)} for +${minTarget}% EV`;
 
       document.getElementById('mVig').textContent = vigPct.toFixed(2) + '%';
-      document.getElementById('mVigNote').textContent = vigPct <= 3.5 ? 'Sharp benchmark ✓' : (vigPct <= 5.5 ? 'Moderate margin' : 'High margin (caution)');
+      document.getElementById('mVigNote').textContent = vigPct <= 3.5 ? 'Sharp benchmark ✓' : (vigPct <= 5.5 ? 'Moderate margin' : 'High margin');
     }
 
     function loadEvExample() {
@@ -1247,6 +1631,7 @@
     }
 
     function clearEvInputs() {
+      document.getElementById('quickPasteInput').value = '';
       document.getElementById('sharp1').value = '';
       document.getElementById('sharp2').value = '';
       document.getElementById('sharp3').value = '';
@@ -1267,28 +1652,214 @@
         return;
       }
 
-      const bet = {
+      state.bets.unshift({
         id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
         date: new Date().toISOString(),
-        pick,
-        sport,
-        book,
-        odds,
-        stake,
+        pick, sport, book, odds, stake,
         fairOdds: state.lastCalc ? Number(state.lastCalc.fairOdds.toFixed(3)) : null,
         evPct: state.lastCalc ? Number(state.lastCalc.evPct.toFixed(2)) : null,
         closingOdds: null,
         status: 'PENDING'
-      };
-
-      state.bets.unshift(bet);
+      });
       persistBets();
       updateHeaderBankroll();
       document.getElementById('logPick').value = '';
       showToast('Bet saved to Tracker ✓');
     }
 
-    // ==================== TAB 2: ARBITRAGE SPLIT ====================
+    // ==================== TAB 3: PLAYER PROPS STUDIO ====================
+    function setPropMode(mode) {
+      document.querySelectorAll('#propModeSeg button').forEach(b => b.classList.toggle('active', b.dataset.pmode === mode));
+      document.getElementById('propChartMode').style.display = mode === 'chart' ? 'block' : 'none';
+      document.getElementById('propMismatchMode').style.display = mode === 'mismatch' ? 'block' : 'none';
+      if (mode === 'chart') calcPropChart();
+      else calcMismatch();
+    }
+
+    function applyPropPreset() {
+      const p = document.getElementById('propSportPreset').value;
+      const samples = {
+        NBA_REB: { name: 'Giannis — Rebounds', logs: '9, 11, 14, 8, 12, 13, 10, 15, 11, 13', line: 10.5 },
+        NBA_PTS: { name: 'Luka Doncic — Points', logs: '28, 34, 24, 31, 29, 36, 22, 33, 30, 35', line: 29.5 },
+        NBA_AST: { name: 'Tyrese Haliburton — Assists', logs: '8, 11, 7, 12, 10, 9, 13, 6, 11, 10', line: 8.5 },
+        NBA_PRA: { name: 'Nikola Jokic — PRA', logs: '41, 48, 39, 46, 44, 51, 38, 45, 47, 49', line: 43.5 },
+        NBA_3PM: { name: 'Stephen Curry — 3PM', logs: '4, 6, 3, 5, 7, 2, 5, 4, 6, 5', line: 4.5 },
+        FB_SOT:  { name: 'Striker — Shots on Target', logs: '1, 2, 0, 1, 3, 1, 2, 1, 0, 2', line: 0.5 },
+        NFL_YDS: { name: 'Justin Jefferson — Rec Yds', logs: '78, 94, 62, 112, 85, 71, 104, 88, 66, 95', line: 79.5 }
+      };
+      const s = samples[p];
+      if (s) {
+        document.getElementById('propPlayerName').value = s.name;
+        document.getElementById('propLogsInput').value = s.logs;
+        state.propLine = s.line;
+        calcPropChart();
+      }
+    }
+
+    function stepPropLine(delta) {
+      state.propLine = Math.max(0.5, Math.round((state.propLine + delta) * 2) / 2);
+      calcPropChart();
+    }
+
+    function toggleCtxChip(btn) {
+      btn.classList.toggle('active');
+      calcPropChart();
+    }
+
+    function calcPropChart() {
+      const raw = document.getElementById('propLogsInput').value;
+      const vals = (raw.match(/\d+(\.\d+)?/g) || []).map(Number).slice(-15);
+      const dir = document.getElementById('propDir').value;
+      const bookOdds = parseFloat(document.getElementById('propBookOdds').value);
+      const line = state.propLine;
+
+      document.getElementById('propLineDisplay').textContent = line.toFixed(1);
+      document.getElementById('propGamesCount').textContent = vals.length + ' games';
+
+      const svg = document.getElementById('propBarSvg');
+      const verdict = document.getElementById('propVerdict');
+      const badge = document.getElementById('propBadge');
+      const evPctEl = document.getElementById('propEvPct');
+      const sub = document.getElementById('propSub');
+
+      if (!vals.length) {
+        svg.innerHTML = `<text x="160" y="62" fill="#64748b" font-size="11" text-anchor="middle">Enter comma-separated game stats above</text>`;
+        return;
+      }
+
+      const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+      const hits = vals.filter(v => dir === 'OVER' ? v > line : v < line).length;
+      const l5 = vals.slice(-5);
+      const l5Hits = l5.filter(v => dir === 'OVER' ? v > line : v < line).length;
+
+      // Shrinkage toward 50% for small sample + context chip adjustments
+      const rawRate = hits / vals.length;
+      const shrunkRate = (hits + 1.5) / (vals.length + 3.0);
+      let ctxAdj = 0;
+      document.querySelectorAll('#ctxChips .ctx-chip.active').forEach(c => { ctxAdj += parseFloat(c.dataset.adj) || 0; });
+      const estProb = Math.min(0.92, Math.max(0.08, shrunkRate + ctxAdj));
+      const fairOdds = 1 / estProb;
+
+      document.getElementById('propChartHeader').textContent =
+        `Hit: ${hits}/${vals.length} (${(rawRate * 100).toFixed(0)}%) • L5: ${l5Hits}/${l5.length}`;
+      document.getElementById('propAvgHeader').textContent = `Avg: ${avg.toFixed(1)}`;
+
+      // Render SVG Bar Chart
+      const maxVal = Math.max(...vals, line * 1.25, 1);
+      const barAreaH = 92;
+      const topPad = 14;
+      const n = vals.length;
+      const slotW = 304 / n;
+      const barW = Math.min(24, slotW * 0.68);
+
+      const lineY = topPad + barAreaH - (line / maxVal) * barAreaH;
+      let barsHtml = '';
+      vals.forEach((v, i) => {
+        const isHit = dir === 'OVER' ? v > line : v < line;
+        const bh = Math.max(4, (v / maxVal) * barAreaH);
+        const bx = 8 + i * slotW + (slotW - barW) / 2;
+        const by = topPad + barAreaH - bh;
+        const color = isHit ? '#10b981' : '#ef4444';
+        barsHtml += `
+          <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${color}" opacity="0.88" />
+          <text x="${(bx + barW / 2).toFixed(1)}" y="${(by - 3).toFixed(1)}" fill="#cbd5e1" font-size="9" font-weight="700" text-anchor="middle">${v}</text>
+        `;
+      });
+
+      svg.innerHTML = `
+        ${barsHtml}
+        <line x1="4" y1="${lineY.toFixed(1)}" x2="316" y2="${lineY.toFixed(1)}" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 3" />
+        <text x="314" y="${Math.max(10, lineY - 4).toFixed(1)}" fill="#38bdf8" font-size="9.5" font-weight="800" text-anchor="end">Line ${line}</text>
+      `;
+
+      if (!(bookOdds > 1.001)) return;
+      const evPct = ((estProb * bookOdds) - 1) * 100;
+      const rec = getRecommendedStake(evPct, estProb, bookOdds);
+      state.lastPropCalc = { bookOdds, fairOdds, evPct, recStake: rec.stake };
+
+      if (evPct >= state.settings.minEv) {
+        verdict.className = 'verdict good';
+        badge.textContent = 'VALUE PROP (+EV SINGLE)';
+        sub.textContent = `Est. True Prob ${(estProb * 100).toFixed(1)}% (Fair ${fairOdds.toFixed(2)}) vs 1xBet ${bookOdds.toFixed(2)}. Suggested: ₱${rec.stake}.`;
+      } else if (evPct > 0) {
+        verdict.className = 'verdict warn';
+        badge.textContent = 'SLIGHT PROP EDGE';
+        sub.textContent = `Est. Fair ${fairOdds.toFixed(2)} vs 1xBet ${bookOdds.toFixed(2)}. Add situational injury/matchup confirmation before betting.`;
+      } else {
+        verdict.className = 'verdict bad';
+        badge.textContent = 'SHADED LINE (SKIP OR SLIDE LOWER)';
+        sub.textContent = `1xBet (${bookOdds.toFixed(2)}) is paying below estimated fair odds (${fairOdds.toFixed(2)}). Try sliding target line down.`;
+      }
+      evPctEl.textContent = (evPct >= 0 ? '+' : '') + evPct.toFixed(1) + '%';
+    }
+
+    function logPropBet() {
+      const name = document.getElementById('propPlayerName').value.trim() || 'Player Prop';
+      const dir = document.getElementById('propDir').value;
+      const odds = parseFloat(document.getElementById('propBookOdds').value);
+      const preset = document.getElementById('propSportPreset').value;
+      const sport = preset.startsWith('FB') ? 'Football' : (preset.startsWith('NFL') ? 'NFL' : 'NBA');
+      if (!(odds > 1.001)) { showToast('Enter 1xBet odds'); return; }
+
+      const stake = (state.lastPropCalc && state.lastPropCalc.recStake > 0) ? state.lastPropCalc.recStake : 10;
+      state.bets.unshift({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        date: new Date().toISOString(),
+        pick: `${name} (${dir} ${state.propLine})`,
+        sport,
+        book: '1xBet',
+        odds,
+        stake,
+        fairOdds: state.lastPropCalc ? Number(state.lastPropCalc.fairOdds.toFixed(3)) : null,
+        evPct: state.lastPropCalc ? Number(state.lastPropCalc.evPct.toFixed(2)) : null,
+        closingOdds: null,
+        status: 'PENDING'
+      });
+      persistBets();
+      updateHeaderBankroll();
+      showToast('Prop saved to Tracker ✓');
+    }
+
+    function calcMismatch() {
+      const sLine = parseFloat(document.getElementById('mmSharpLine').value);
+      const bLine = parseFloat(document.getElementById('mmBookLine').value);
+      const sOdds = parseFloat(document.getElementById('mmSharpOdds').value);
+      const bOdds = parseFloat(document.getElementById('mmBookOdds').value);
+      const dir = document.getElementById('mmDir').value;
+      const scale = document.getElementById('mmScale').value;
+
+      const verdict = document.getElementById('mmVerdict');
+      const badge = document.getElementById('mmBadge');
+      const evEl = document.getElementById('mmEvPct');
+      const sub = document.getElementById('mmSub');
+
+      if (isNaN(sLine) || isNaN(bLine) || !(sOdds > 1.001) || !(bOdds > 1.001)) return;
+
+      // Positive gap means 1xBet line is easier to hit than sharp line
+      const gap = dir === 'OVER' ? (sLine - bLine) : (bLine - sLine);
+      const perPointBonus = scale === 'low' ? 0.085 : (scale === 'med' ? 0.032 : 0.012);
+      const baseProb = (1 / sOdds) * 0.975; // approximate de-vigged sharp prob
+      const estProb = Math.min(0.92, Math.max(0.08, baseProb + gap * perPointBonus));
+      const fairOdds = 1 / estProb;
+      const evPct = ((estProb * bOdds) - 1) * 100;
+
+      if (evPct >= state.settings.minEv) {
+        verdict.className = 'verdict good';
+        badge.textContent = 'SNIPE THIS LAGGING LINE (+EV)';
+        sub.textContent = `1xBet is ${Math.abs(gap).toFixed(1)} pts softer (${dir} ${bLine} vs ${sLine}). Est. Fair: ${fairOdds.toFixed(2)} vs 1xBet ${bOdds.toFixed(2)}.`;
+      } else if (evPct > 0) {
+        verdict.className = 'verdict warn';
+        badge.textContent = 'SMALL LINE CUSHION';
+        sub.textContent = `Est. Fair ${fairOdds.toFixed(2)} vs 1xBet ${bOdds.toFixed(2)}.`;
+      } else {
+        verdict.className = 'verdict bad';
+        badge.textContent = 'NO MISMATCH EDGE';
+        sub.textContent = `1xBet's price (${bOdds.toFixed(2)}) already taxes away the line difference (Fair ${fairOdds.toFixed(2)}).`;
+      }
+      evEl.textContent = (evPct >= 0 ? '+' : '') + evPct.toFixed(1) + '%';
+    }
+
+    // ==================== TAB 4: ARBITRAGE SPLIT ====================
     function setArbWay(w) {
       state.arbWay = w;
       document.querySelectorAll('#arbWaySeg button').forEach(b => b.classList.toggle('active', Number(b.dataset.way) === w));
@@ -1347,17 +1918,17 @@
         verdict.className = 'verdict good';
         badge.textContent = 'LOCKED ARBITRAGE OPPORTUNITY';
         pctEl.textContent = '+' + arbPct.toFixed(2) + '%';
-        sub.textContent = `Total staked: ${fmtPhp(actualTotal)} | Guaranteed profit: ${fmtSignedPhp(minProfit)}${Math.abs(maxProfit - minProfit) > 0.05 ? ' to ' + fmtSignedPhp(maxProfit) : ''} regardless of score.`;
+        sub.textContent = `Total staked: ${fmtPhp(actualTotal)} | Guaranteed profit: ${fmtSignedPhp(minProfit)}${Math.abs(maxProfit - minProfit) > 0.05 ? ' to ' + fmtSignedPhp(maxProfit) : ''}.`;
       } else if (sumInv < 1) {
         verdict.className = 'verdict warn';
         badge.textContent = 'ROUNDING ATE THE EDGE';
         pctEl.textContent = '+' + arbPct.toFixed(2) + '%';
-        sub.textContent = `Arb exists (${(sumInv * 100).toFixed(2)}% implied), but ₱${roundStep} rounding makes one side negative. Try ₱5 rounding or larger total.`;
+        sub.textContent = `Arb exists (${(sumInv * 100).toFixed(2)}% implied), but ₱${roundStep} rounding makes one side negative. Try ₱5 rounding.`;
       } else {
         verdict.className = 'verdict bad';
         badge.textContent = 'NO ARBITRAGE (HOLD ' + ((sumInv - 1) * 100).toFixed(2) + '%)';
         pctEl.textContent = arbPct.toFixed(2) + '%';
-        sub.textContent = `Combined implied probability is ${(sumInv * 100).toFixed(2)}% (must be under 100%). Do not arb these odds.`;
+        sub.textContent = `Combined implied probability is ${(sumInv * 100).toFixed(2)}% (must be under 100%).`;
       }
 
       resEl.innerHTML = legs.map(l => `
@@ -1391,7 +1962,7 @@
       calcArb();
     }
 
-    // ==================== TAB 3: BET & CLV TRACKER ====================
+    // ==================== TAB 5: TRACKER, CHART & BANKROLL ====================
     function setTrackerFilter(f, btn) {
       state.trackerFilter = f;
       document.querySelectorAll('#trackerFilterSeg button').forEach(b => b.classList.remove('active'));
@@ -1405,6 +1976,7 @@
       bet.status = bet.status === status ? 'PENDING' : status;
       persistBets();
       updateHeaderBankroll();
+      renderSettings();
       renderTracker();
     }
 
@@ -1433,6 +2005,7 @@
       state.bets = state.bets.filter(b => b.id !== id);
       persistBets();
       updateHeaderBankroll();
+      renderSettings();
       renderTracker();
     }
 
@@ -1539,9 +2112,9 @@
       });
 
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="card" style="text-align:center;padding:24px;">
+        listEl.innerHTML = `<div class="card" style="text-align:center;padding:20px;">
           <div style="font-weight:700;margin-bottom:4px;">No bets logged yet</div>
-          <div class="muted">Check a line in the +EV tab and tap "Save Bet to Tracker".</div>
+          <div class="muted">Save straight singles from +EV Check or Props to track CLV and ROI.</div>
         </div>`;
         return;
       }
@@ -1570,9 +2143,7 @@
                 <div class="bet-name">${escapeHtml(b.pick)}</div>
                 <div class="bet-meta">${dateStr} &bull; ${escapeHtml(b.sport)} &bull; ${escapeHtml(b.book)}</div>
               </div>
-              <div style="text-align:right;">
-                ${statusTag}
-              </div>
+              <div>${statusTag}</div>
             </div>
             <div class="bet-meta num" style="margin-top:4px;">
               Stake: <strong style="color:var(--text);">₱${b.stake}</strong> @ <strong style="color:var(--text);">${b.odds.toFixed(2)}</strong>${evInfo} &nbsp; ${clvTag}
@@ -1590,12 +2161,10 @@
                 <button class="status-btn" onclick="deleteBet('${b.id}')" title="Delete">&times;</button>
               </div>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
-    // ==================== TAB 4: SETTINGS & BACKUP ====================
     function renderSettings() {
       document.getElementById('setStartBr').value = state.settings.startBankroll;
       document.getElementById('setMode').value = state.settings.mode;
@@ -1604,17 +2173,11 @@
 
       const br = getCurrentBankroll();
       let phaseText = '';
-      if (br < 70) {
-        phaseText = `<strong>Danger Zone (${fmtPhp(br)}):</strong> Keep stakes strictly at <strong>₱10 flat</strong>, max 1 high-conviction single/day.`;
-      } else if (br < 250) {
-        phaseText = `<strong>Phase 1 — Survival (${fmtPhp(br)}):</strong> <strong>₱10 flat</strong> straight singles (1–2/day). Goal: reach ₱250 cushion.`;
-      } else if (br < 500) {
-        phaseText = `<strong>Phase 2 — Growth (${fmtPhp(br)}):</strong> Stake <strong>4%</strong> (~₱${roundToStep(br * 0.04, 5)}) per straight single (2/day).`;
-      } else if (br < 1000) {
-        phaseText = `<strong>Phase 2B — Scale (${fmtPhp(br)}):</strong> Stake <strong>3%</strong> (~₱${roundToStep(br * 0.03, 5)}) per single (2–3/day).`;
-      } else {
-        phaseText = `<strong>Phase 3 — Full Dual-Book (${fmtPhp(br)}):</strong> Stake <strong>2%</strong> (~₱${roundToStep(br * 0.02, 5)}) per single. Split 70% 1xBet / 30% ArenaPlus to line-shop.`;
-      }
+      if (br < 70) phaseText = `<strong>Danger Zone (${fmtPhp(br)}):</strong> Keep stakes strictly at <strong>₱10 flat</strong>, max 1 high-conviction single/day.`;
+      else if (br < 250) phaseText = `<strong>Phase 1 — Survival (${fmtPhp(br)}):</strong> <strong>₱10 flat</strong> straight singles (1–2/day). Goal: reach ₱250 cushion.`;
+      else if (br < 500) phaseText = `<strong>Phase 2 — Growth (${fmtPhp(br)}):</strong> Stake <strong>4%</strong> (~₱${roundToStep(br * 0.04, 5)}) per straight single (2/day).`;
+      else if (br < 1000) phaseText = `<strong>Phase 2B — Scale (${fmtPhp(br)}):</strong> Stake <strong>3%</strong> (~₱${roundToStep(br * 0.03, 5)}) per single (2–3/day).`;
+      else phaseText = `<strong>Phase 3 — Dual-Book (${fmtPhp(br)}):</strong> Stake <strong>2%</strong> (~₱${roundToStep(br * 0.02, 5)}) per single. Split 70% 1xBet / 30% ArenaPlus.`;
       document.getElementById('phaseStatusBox').innerHTML = phaseText;
     }
 
@@ -1631,13 +2194,7 @@
     }
 
     function exportBackupJSON() {
-      const payload = {
-        app: '1xEV-Checker',
-        version: 1,
-        exportedAt: new Date().toISOString(),
-        settings: state.settings,
-        bets: state.bets
-      };
+      const payload = { app: '1xEV-Pro', version: 3, exportedAt: new Date().toISOString(), settings: state.settings, bets: state.bets };
       downloadFile(JSON.stringify(payload, null, 2), '1xev-backup-' + new Date().toISOString().slice(0, 10) + '.json', 'application/json');
       showToast('Backup downloaded');
     }
@@ -1649,7 +2206,7 @@
       reader.onload = () => {
         try {
           const data = JSON.parse(reader.result);
-          if (!Array.isArray(data.bets)) throw new Error('Invalid backup');
+          if (!Array.isArray(data.bets)) throw new Error('Invalid');
           if (data.settings) state.settings = Object.assign(state.settings, data.settings);
           state.bets = data.bets;
           persistSettings();
@@ -1659,7 +2216,7 @@
           renderTracker();
           showToast(`Restored ${state.bets.length} bets ✓`);
         } catch (err) {
-          alert('Could not read backup file. Make sure it is a valid 1xEV JSON backup.');
+          alert('Invalid backup file.');
         }
       };
       reader.readAsText(file);
@@ -1678,12 +2235,12 @@
           b.fairOdds ?? '', b.evPct ?? '', b.closingOdds ?? '', clv, b.status, net
         ].join(',');
       });
-      downloadFile([headers.join(','), ...rows].join('\n'), '1xev-bet-log-' + new Date().toISOString().slice(0, 10) + '.csv', 'text/csv');
+      downloadFile([headers.join(','), ...rows].join('\n'), '1xev-log-' + new Date().toISOString().slice(0, 10) + '.csv', 'text/csv');
       showToast('CSV exported');
     }
 
     function clearAllBets() {
-      if (!confirm('Clear ALL bets in your tracker? Export a backup first if you want to keep them.')) return;
+      if (!confirm('Clear ALL bets in your tracker?')) return;
       state.bets = [];
       persistBets();
       updateHeaderBankroll();
@@ -1703,11 +2260,7 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    }
-
-    // ==================== PWA SERVICE WORKER & INSTALL PROMPT ====================
+    // ==================== PWA INSTALL & SERVICE WORKER ====================
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -1719,31 +2272,30 @@
       if (!deferredPrompt) return;
       deferredPrompt.prompt();
       const res = await deferredPrompt.userChoice;
-      if (res.outcome === 'accepted') {
-        document.getElementById('installBanner').classList.remove('show');
-        showToast('Installing to Home Screen...');
-      }
+      if (res.outcome === 'accepted') document.getElementById('installBanner').classList.remove('show');
       deferredPrompt = null;
-    });
-
-    window.addEventListener('appinstalled', () => {
-      document.getElementById('installBanner').classList.remove('show');
-      showToast('Installed on Home Screen ✓');
     });
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').then(() => {
-          document.getElementById('statusSub').textContent = 'Offline Ready • PWA Active';
+          document.getElementById('statusSub').textContent = 'Offline Ready • PWA v3';
         }).catch(() => {});
       });
     }
 
     // Init
     loadStorage();
+    if (state.oddsApiKey) {
+      document.getElementById('oddsApiKeyInput').value = state.oddsApiKey;
+      document.getElementById('apiQuotaTag').textContent = 'API Key Saved';
+    }
     updateHeaderBankroll();
     renderSettings();
     calcEV();
+    calcPropChart();
+    if (state.oddsApiKey) fetchLiveOddsScan();
+    else fetchScheduleOnly();
   </script>
 </body>
 </html>

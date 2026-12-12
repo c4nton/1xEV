@@ -1,7 +1,7 @@
 {
-  "name": "1xEV & Arb Checker",
-  "short_name": "1xEV",
-  "description": "Offline-ready +EV Calculator, Arbitrage Split, Bankroll Manager & CLV Bet Tracker for 1xBet (PHP).",
+  "name": "1xEV Pro \u2014 +EV, Props & Live Board",
+  "short_name": "1xEV Pro",
+  "description": "All-in-one +EV Calculator, Live Odds Scanner, Player Prop Hit-Rate Studio, Arb Split & CLV Tracker for 1xBet.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
